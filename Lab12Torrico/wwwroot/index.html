@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión Académica - Tecsup</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            border-left: 5px solid #667eea;
+        }
+
+        .stat-card h2 {
+            font-size: 3em;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .stat-card p {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #ddd;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #666;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab:hover {
+            background: #e9ecef;
+        }
+        
+        .tab.active {
+            background: white;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .form-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .form-section h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .form-group input,
+        .form-group select {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+            padding: 8px 15px;
+            font-size: 0.9em;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+            padding: 8px 15px;
+            font-size: 0.9em;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-warning {
+            background: #ffc107;
+            color: #333;
+            padding: 8px 15px;
+            font-size: 0.9em;
+        }
+
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+        
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        thead {
+            background: #667eea;
+            color: white;
+        }
+        
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        
+        .empty-state h3 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #28a745;
+            display: none;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #dc3545;
+            display: none;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .papelera-header {
+            background: #ffc107;
+            color: #333;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Sistema de Gestion Academica</h1>
+            <p>Instituto Tecsup - Gestion de Estudiantes, Cursos y Matriculas</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h2 id="total-estudiantes">0</h2>
+                <p>Estudiantes Registrados</p>
+            </div>
+            <div class="stat-card">
+                <h2 id="total-cursos">0</h2>
+                <p>Cursos Disponibles</p>
+            </div>
+            <div class="stat-card">
+                <h2 id="total-matriculas">0</h2>
+                <p>Matriculas Activas</p>
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <div class="tab active" onclick="cambiarTab('estudiantes')">Estudiantes</div>
+            <div class="tab" onclick="cambiarTab('cursos')">Cursos</div>
+            <div class="tab" onclick="cambiarTab('matriculas')">Matriculas</div>
+            <div class="tab" onclick="cambiarTab('papelera')">Papelera de Reciclaje</div>
+        </div>
+        
+        <div class="content">
+            <!-- TAB ESTUDIANTES -->
+            <div id="tab-estudiantes" class="tab-content active">
+                <div id="mensaje-estudiante" class="success-message"></div>
+                
+                <div class="form-section">
+                    <h3>Registrar Nuevo Estudiante</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Nombre Completo *</label>
+                            <input type="text" id="est-nombre" placeholder="Ej: Juan Perez Garcia">
+                        </div>
+                        <div class="form-group">
+                            <label>Codigo Estudiante *</label>
+                            <input type="text" id="est-codigo" placeholder="Ej: EST001">
+                        </div>
+                        <div class="form-group">
+                            <label>Correo Electronico *</label>
+                            <input type="email" id="est-email" placeholder="Ej: juan.perez@tecsup.edu.pe">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="guardarEstudiante()">Guardar Estudiante</button>
+                </div>
+
+                <h3 style="margin-bottom: 20px;">Lista de Estudiantes</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Codigo</th>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-estudiantes">
+                            <tr>
+                                <td colspan="5" class="empty-state">
+                                    <h3>Sin datos</h3>
+                                    <p>No hay estudiantes registrados</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB CURSOS -->
+            <div id="tab-cursos" class="tab-content">
+                <div id="mensaje-curso" class="success-message"></div>
+                
+                <div class="form-section">
+                    <h3>Registrar Nuevo Curso</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Nombre del Curso *</label>
+                            <input type="text" id="curso-nombre" placeholder="Ej: Programacion I">
+                        </div>
+                        <div class="form-group">
+                            <label>Codigo del Curso *</label>
+                            <input type="text" id="curso-codigo" placeholder="Ej: PRO101">
+                        </div>
+                        <div class="form-group">
+                            <label>Creditos *</label>
+                            <input type="number" id="curso-creditos" placeholder="Ej: 4" min="1" max="10">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="guardarCurso()">Guardar Curso</button>
+                </div>
+
+                <h3 style="margin-bottom: 20px;">Lista de Cursos</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Codigo</th>
+                                <th>Nombre del Curso</th>
+                                <th>Creditos</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-cursos">
+                            <tr>
+                                <td colspan="5" class="empty-state">
+                                    <h3>Sin datos</h3>
+                                    <p>No hay cursos registrados</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB MATRICULAS -->
+            <div id="tab-matriculas" class="tab-content">
+                <div id="mensaje-matricula" class="success-message"></div>
+                
+                <div class="form-section">
+                    <h3>Registrar Nueva Matricula</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Seleccionar Estudiante *</label>
+                            <select id="mat-estudiante">
+                                <option value="">-- Seleccione un estudiante --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Seleccionar Curso *</label>
+                            <select id="mat-curso">
+                                <option value="">-- Seleccione un curso --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="guardarMatricula()">Registrar Matricula</button>
+                </div>
+
+                <h3 style="margin-bottom: 20px;">Lista de Matriculas</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Estudiante</th>
+                                <th>Curso</th>
+                                <th>Fecha de Matricula</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-matriculas">
+                            <tr>
+                                <td colspan="5" class="empty-state">
+                                    <h3>Sin datos</h3>
+                                    <p>No hay matriculas registradas</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB PAPELERA -->
+            <div id="tab-papelera" class="tab-content">
+                <div class="papelera-header">
+                    PAPELERA DE RECICLAJE - Registros eliminados que pueden ser restaurados
+                </div>
+
+                <h3 style="margin-bottom: 15px;">Estudiantes Eliminados</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Codigo</th>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="papelera-estudiantes">
+                            <tr>
+                                <td colspan="4" class="empty-state">
+                                    <p>No hay estudiantes eliminados</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 style="margin-bottom: 15px; margin-top: 30px;">Cursos Eliminados</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Codigo</th>
+                                <th>Nombre</th>
+                                <th>Creditos</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="papelera-cursos">
+                            <tr>
+                                <td colspan="4" class="empty-state">
+                                    <p>No hay cursos eliminados</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 style="margin-bottom: 15px; margin-top: 30px;">Matriculas Eliminadas</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Estudiante</th>
+                                <th>Curso</th>
+                                <th>Fecha</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="papelera-matriculas">
+                            <tr>
+                                <td colspan="4" class="empty-state">
+                                    <p>No hay matriculas eliminadas</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = window.location.origin;
+
+        // Cambiar entre tabs
+        function cambiarTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(`tab-${tab}`).classList.add('active');
+            
+            cargarDatos();
+        }
+
+        // Mostrar mensaje
+        function mostrarMensaje(tipo, texto, contenedor) {
+            const mensaje = document.getElementById(contenedor);
+            mensaje.textContent = texto;
+            mensaje.className = tipo === 'success' ? 'success-message' : 'error-message';
+            mensaje.style.display = 'block';
+            setTimeout(() => mensaje.style.display = 'none', 5000);
+        }
+
+        // ESTUDIANTES
+        async function guardarEstudiante() {
+            const nombre = document.getElementById('est-nombre').value.trim();
+            const codigo = document.getElementById('est-codigo').value.trim();
+            const email = document.getElementById('est-email').value.trim();
+
+            if (!nombre || !codigo || !email) {
+                alert('Por favor complete todos los campos');
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/api/Estudiantes`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nombre, codigo, email, eliminado: false })
+                });
+
+                if (res.ok) {
+                    mostrarMensaje('success', 'Estudiante registrado exitosamente', 'mensaje-estudiante');
+                    document.getElementById('est-nombre').value = '';
+                    document.getElementById('est-codigo').value = '';
+                    document.getElementById('est-email').value = '';
+                    cargarEstudiantes();
+                    cargarEstadisticas();
+                } else {
+                    const error = await res.text();
+                    alert('Error: ' + error);
+                }
+            } catch (error) {
+                alert('Error al guardar: ' + error.message);
+            }
+        }
+
+        async function cargarEstudiantes() {
+            try {
+                const res = await fetch(`${API_BASE}/api/Estudiantes`);
+                const estudiantes = await res.json();
+                
+                const tbody = document.getElementById('tabla-estudiantes');
+                
+                if (estudiantes.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="empty-state"><h3>Sin datos</h3><p>No hay estudiantes registrados</p></td></tr>';
+                } else {
+                    tbody.innerHTML = estudiantes.map(est => `
+                        <tr>
+                            <td><strong>${est.codigo}</strong></td>
+                            <td>${est.nombre}</td>
+                            <td>${est.email}</td>
+                            <td><span class="badge badge-success">Activo</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="btn btn-danger" onclick="eliminarEstudiante(${est.id}, '${est.nombre}')">
+                                        Eliminar
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error al cargar estudiantes:', error);
+            }
+        }
+
+        async function eliminarEstudiante(id, nombre) {
+            if (!confirm(`¿Esta seguro de eliminar al estudiante "${nombre}"?\n\nEsta accion movera el registro a la papelera.`)) {
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/api/Estudiantes/${id}`, { method: 'DELETE' });
+                if (res.ok) {
+                    mostrarMensaje('success', 'Estudiante eliminado correctamente', 'mensaje-estudiante');
+                    cargarEstudiantes();
+                    cargarEstadisticas();
+                }
+            } catch (error) {
+                alert('Error al eliminar: ' + error.message);
+            }
+        }
+
+        // CURSOS
+        async function guardarCurso() {
+            const nombre = document.getElementById('curso-nombre').value.trim();
+            const codigo = document.getElementById('curso-codigo').value.trim();
+            const creditos = parseInt(document.getElementById('curso-creditos').value);
+
+            if (!nombre || !codigo || !creditos) {
+                alert('Por favor complete todos los campos');
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/api/Cursos`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nombre, codigo, creditos, eliminado: false })
+                });
+
+                if (res.ok) {
+                    mostrarMensaje('success', 'Curso registrado exitosamente', 'mensaje-curso');
+                    document.getElementById('curso-nombre').value = '';
+                    document.getElementById('curso-codigo').value = '';
+                    document.getElementById('curso-creditos').value = '';
+                    cargarCursos();
+                    cargarEstadisticas();
+                } else {
+                    alert('Error al guardar el curso');
+                }
+            } catch (error) {
+                alert('Error al guardar: ' + error.message);
+            }
+        }
+
+        async function cargarCursos() {
+            try {
+                const res = await fetch(`${API_BASE}/api/Cursos`);
+                const cursos = await res.json();
+                
+                const tbody = document.getElementById('tabla-cursos');
+                
+                if (cursos.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="empty-state"><h3>Sin datos</h3><p>No hay cursos registrados</p></td></tr>';
+                } else {
+                    tbody.innerHTML = cursos.map(curso => `
+                        <tr>
+                            <td><strong>${curso.codigo}</strong></td>
+                            <td>${curso.nombre}</td>
+                            <td>${curso.creditos}</td>
+                            <td><span class="badge badge-success">Activo</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="btn btn-danger" onclick="eliminarCurso(${curso.id}, '${curso.nombre}')">
+                                        Eliminar
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error al cargar cursos:', error);
+            }
+        }
+
+        async function eliminarCurso(id, nombre) {
+            if (!confirm(`¿Esta seguro de eliminar el curso "${nombre}"?\n\nEsta accion movera el registro a la papelera.`)) {
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/api/Cursos/${id}`, { method: 'DELETE' });
+                if (res.ok) {
+                    mostrarMensaje('success', 'Curso eliminado correctamente', 'mensaje-curso');
+                    cargarCursos();
+                    cargarEstadisticas();
+                }
+            } catch (error) {
+                alert('Error al eliminar: ' + error.message);
+            }
+        }
+
+        // MATRICULAS
+        async function cargarSelectsMatricula() {
+            try {
+                const [resEst, resCur] = await Promise.all([
+                    fetch(`${API_BASE}/api/Estudiantes`),
+                    fetch(`${API_BASE}/api/Cursos`)
+                ]);
+
+                const estudiantes = await resEst.json();
+                const cursos = await resCur.json();
+
+                document.getElementById('mat-estudiante').innerHTML = 
+                    '<option value="">-- Seleccione un estudiante --</option>' +
+                    estudiantes.map(e => `<option value="${e.id}">${e.codigo} - ${e.nombre}</option>`).join('');
+
+                document.getElementById('mat-curso').innerHTML = 
+                    '<option value="">-- Seleccione un curso --</option>' +
+                    cursos.map(c => `<option value="${c.id}">${c.codigo} - ${c.nombre}</option>`).join('');
+            } catch (error) {
+                console.error('Error al cargar selects:', error);
+            }
+        }
+
+        async function guardarMatricula() {
+            const estudianteId = parseInt(document.getElementById('mat-estudiante').value);
+            const cursoId = parseInt(document.getElementById('mat-curso').value);
+
+            if (!estudianteId || !cursoId) {
+                alert('Por favor seleccione un estudiante y un curso');
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/api/Matriculas`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        estudianteId, 
+                        cursoId, 
+                        fechaMatricula: new Date().toISOString(),
+                        eliminado: false 
+                    })
+                });
+
+                if (res.ok) {
+                    mostrarMensaje('success', 'Matricula registrada exitosamente', 'mensaje-matricula');
+                    document.getElementById('mat-estudiante').value = '';
+                    document.getElementById('mat-curso').value = '';
+                    cargarMatriculas();
+                    cargarEstadisticas();
+                } else {
+                    const error = await res.text();
+                    alert(error);
+                }
+            } catch (error) {
+                alert('Error al guardar: ' + error.message);
+            }
+        }
+
+        async function cargarMatriculas() {
+            try {
+                const res = await fetch(`${API_BASE}/api/Matriculas`);
+                const matriculas = await res.json();
+                
+                const tbody = document.getElementById('tabla-matriculas');
+                
+                if (matriculas.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="empty-state"><h3>Sin datos</h3><p>No hay matriculas registradas</p></td></tr>';
+                } else {
+                    tbody.innerHTML = matriculas.map(mat => `
+                        <tr>
+                            <td><strong>${mat.estudianteCodigo}</strong> - ${mat.estudianteNombre}</td>
+                            <td><strong>${mat.cursoCodigo}</strong> - ${mat.cursoNombre}</td>
+                            <td>${new Date(mat.fechaMatricula).toLocaleDateString('es-PE')}</td>
+                            <td><span class="badge badge-success">Activa</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="btn btn-danger" onclick="eliminarMatricula(${mat.id})">
+                                        Eliminar
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error al cargar matriculas:', error);
+            }
+        }
+
+        async function eliminarMatricula(id) {
+            if (!confirm('¿Esta seguro de eliminar esta matricula?\n\nEsta accion movera el registro a la papelera.')) {
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/api/Matriculas/${id}`, { method: 'DELETE' });
+                if (res.ok) {
+                    mostrarMensaje('success', 'Matricula eliminada correctamente', 'mensaje-matricula');
+                    cargarMatriculas();
+                    cargarEstadisticas();
+                }
+            } catch (error) {
+                alert('Error al eliminar: ' + error.message);
+            }
+        }
+
+        // PAPELERA
+        async function cargarPapelera() {
+            // Cargar estudiantes eliminados
+            try {
+                const res = await fetch(`${API_BASE}/api/Estudiantes/Papelera`);
+                const estudiantes = await res.json();
+                const tbody = document.getElementById('papelera-estudiantes');
+                
+                if (estudiantes.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" class="empty-state"><p>No hay estudiantes eliminados</p></td></tr>';
+                } else {
+                    tbody.innerHTML = estudiantes.map(est => `
+                        <tr>
+                            <td><strong>${est.codigo}</strong></td>
+                            <td>${est.nombre}</td>
+                            <td>${est.email}</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="btn btn-success" onclick="restaurarEstudiante(${est.id}, '${est.nombre}')">
+                                        Restaurar
+                                    </button>
+                                    <button class="btn btn-danger" onclick="eliminarPermanenteEstudiante(${est.id}, '${est.nombre}')">
+                                        Eliminar Definitivo
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error al cargar papelera estudiantes:', error);
+            }
+
+            // Cargar cursos eliminados
+            try {
+                const res = await fetch(`${API_BASE}/api/Cursos/Papelera`);
+                const cursos = await res.json();
+                const tbody = document.getElementById('papelera-cursos');
+                
+                if (cursos.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" class="empty-state"><p>No hay cursos eliminados</p></td></tr>';
+                } else {
+                    tbody.innerHTML = cursos.map(curso => `
+                        <tr>
+                            <td><strong>${curso.codigo}</strong></td>
+                            <td>${curso.nombre}</td>
+                            <td>${curso.creditos}</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="btn btn-success" onclick="restaurarCurso(${curso.id}, '${curso.nombre}')">
+                                        Restaurar
+                                    </button>
+                                    <button class="btn btn-danger" onclick="eliminarPermanenteCurso(${curso.id}, '${curso.nombre}')">
+                                        Eliminar Definitivo
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error al cargar papelera cursos:', error);
+            }
+
+            // Cargar matriculas eliminadas
+            try {
+                const res = await fetch(`${API_BASE}/api/Matriculas/Papelera`);
+                const matriculas = await res.json();
+                const tbody = document.getElementById('papelera-matriculas');
+                
+                if (matriculas.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" class="empty-state"><p>No hay matriculas eliminadas</p></td></tr>';
+                } else {
+                    tbody.innerHTML = matriculas.map(mat => `
+                        <tr>
+                            <td><strong>${mat.estudianteCodigo}</strong> - ${mat.estudianteNombre}</td>
+                            <td><strong>${mat.cursoCodigo}</strong> - ${mat.cursoNombre}</td>
+                            <td>${new Date(mat.fechaMatricula).toLocaleDateString('es-PE')}</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="btn btn-success" onclick="restaurarMatricula(${mat.id})">
+                                        Restaurar
+                                    </button>
+                                    <button class="btn btn-danger" onclick="eliminarPermanenteMatricula(${mat.id})">
+                                        Eliminar Definitivo
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error al cargar papelera matriculas:', error);
+            }
+        }
+
+        // RESTAURAR
+        async function restaurarEstudiante(id, nombre) {
+            if (!confirm(`¿Restaurar al estudiante "${nombre}"?`)) return;
+            
+            try {
+                const res = await fetch(`${API_BASE}/api/Estudiantes/Restaurar/${id}`, { method: 'POST' });
+                if (res.ok) {
+                    alert('Estudiante restaurado correctamente');
+                    cargarPapelera();
+                    cargarEstadisticas();
+                }
+            } catch (error) {
+                alert('Error al restaurar: ' + error.message);
+            }
+        }
+
+        async function restaurarCurso(id, nombre) {
+            if (!confirm(`¿Restaurar el curso "${nombre}"?`)) return;
+            
+            try {
+                const res = await fetch(`${API_BASE}/api/Cursos/Restaurar/${id}`, { method: 'POST' });
+                if (res.ok) {
+                    alert('Curso restaurado correctamente');
+                    cargarPapelera();
+                    cargarEstadisticas();
+                }
+            } catch (error) {
+                alert('Error al restaurar: ' + error.message);
+            }
+        }
+
+        async function restaurarMatricula(id) {
+            if (!confirm('¿Restaurar esta matricula?')) return;
+            
+            try {
+                const res = await fetch(`${API_BASE}/api/Matriculas/Restaurar/${id}`, { method: 'POST' });
+                if (res.ok) {
+                    alert('Matricula restaurada correctamente');
+                    cargarPapelera();
+                    cargarEstadisticas();
+                }
+            } catch (error) {
+                alert('Error al restaurar: ' + error.message);
+            }
+        }
+
+        // ELIMINAR PERMANENTE
+        async function eliminarPermanenteEstudiante(id, nombre) {
+            if (!confirm(`¿ELIMINAR DEFINITIVAMENTE al estudiante "${nombre}"?\n\nEsta accion NO SE PUEDE DESHACER.`)) return;
+            
+            try {
+                const res = await fetch(`${API_BASE}/api/Estudiantes/Permanente/${id}`, { method: 'DELETE' });
+                if (res.ok) {
+                    alert('Estudiante eliminado definitivamente');
+                    cargarPapelera();
+                }
+            } catch (error) {
+                alert('Error al eliminar: ' + error.message);
+            }
+        }
+
+        async function eliminarPermanenteCurso(id, nombre) {
+            if (!confirm(`¿ELIMINAR DEFINITIVAMENTE el curso "${nombre}"?\n\nEsta accion NO SE PUEDE DESHACER.`)) return;
+            
+            try {
+                const res = await fetch(`${API_BASE}/api/Cursos/Permanente/${id}`, { method: 'DELETE' });
+                if (res.ok) {
+                    alert('Curso eliminado definitivamente');
+                    cargarPapelera();
+                }
+            } catch (error) {
+                alert('Error al eliminar: ' + error.message);
+            }
+        }
+
+        async function eliminarPermanenteMatricula(id) {
+            if (!confirm('¿ELIMINAR DEFINITIVAMENTE esta matricula?\n\nEsta accion NO SE PUEDE DESHACER.')) return;
+            
+            try {
+                const res = await fetch(`${API_BASE}/api/Matriculas/Permanente/${id}`, { method: 'DELETE' });
+                if (res.ok) {
+                    alert('Matricula eliminada definitivamente');
+                    cargarPapelera();
+                }
+            } catch (error) {
+                alert('Error al eliminar: ' + error.message);
+            }
+        }
+
+        // ESTADISTICAS
+        async function cargarEstadisticas() {
+            try {
+                const res = await fetch(`${API_BASE}/api/Home/Estadisticas`);
+                const stats = await res.json();
+                
+                document.getElementById('total-estudiantes').textContent = stats.estudiantes.activos;
+                document.getElementById('total-cursos').textContent = stats.cursos.activos;
+                document.getElementById('total-matriculas').textContent = stats.matriculas.activas;
+            } catch (error) {
+                console.error('Error al cargar estadisticas:', error);
+            }
+        }
+
+        // Cargar datos segun la tab activa
+        function cargarDatos() {
+            const tabActiva = document.querySelector('.tab-content.active').id;
+            
+            if (tabActiva === 'tab-estudiantes') {
+                cargarEstudiantes();
+            } else if (tabActiva === 'tab-cursos') {
+                cargarCursos();
+            } else if (tabActiva === 'tab-matriculas') {
+                cargarSelectsMatricula();
+                cargarMatriculas();
+            } else if (tabActiva === 'tab-papelera') {
+                cargarPapelera();
+            }
+        }
+
+        // Inicializar al cargar la pagina
+        window.addEventListener('load', () => {
+            cargarEstadisticas();
+            cargarDatos();
+        });
+    </script>
+</body>
+</html>

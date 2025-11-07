@@ -1,0 +1,6 @@
+@Lab12Torrico_HostAddress = http://localhost:5075
+
+GET {{Lab12Torrico_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
